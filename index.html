@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angling Dharma</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f6f3ee;
+      color: #2b2118;
+      line-height: 1.6;
+    }
+
+    /* Baris pertama: header penuh, lock/pinned, tidak ikut scroll */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      background-color: #3d2414;
+      color: #f7e6c4;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      text-align: center;
+      margin: auto;
+    }
+
+    /* Baris kedua: kolom kiri dan kanan */
+    .main-container {
+      display: flex;
+      margin-top: 76px;
+      height: calc(100vh - 76px);
+      overflow: hidden;
+    }
+
+    .left-column {
+      width: 280px;
+      flex-shrink: 0;
+      height: 100%;
+      overflow-y: auto;
+      background-color: #ebe3d5;
+      border-right: 1px solid #d5c7b2;
+      padding: 24px 16px;
+    }
+
+    .left-column h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b4c35;
+      margin-bottom: 14px;
+      padding-left: 8px;
+    }
+
+    .character-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .character-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2b2118;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .character-btn:hover {
+      background-color: #dfd3bf;
+    }
+
+    .character-btn.active {
+      background-color: #3d2414;
+      color: #f7e6c4;
+      border-color: #3d2414;
+    }
+
+    .right-column {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .content-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #3d2414;
+      text-align: center;
+      margin: auto;
+    }
+
+    .content-image {
+      max-width: 100%;
+      max-height: 480px;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      object-fit: contain;
+      margin: auto;
+    }
+
+    .content-description {
+      font-size: 1.1rem;
+      /* max-width: 680px; */
+      color: #3a2d22;
+      text-align: justify;
+    }
+
+    @media (max-width: 720px) {
+      .main-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+
+      .left-column {
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+        border-right: none;
+        border-bottom: 1px solid #d5c7b2;
+      }
+
+      .right-column {
+        height: auto;
+        overflow-y: visible;
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <h1>Angling Dharma</h1>
+  </header>
+
+  <main class="main-container">
+    <aside class="left-column">
+      <h2>Daftar Karakter</h2>
+      <ul class="character-list">
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/angling-dharma.html">
+            1. Angling Dharma
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/batik-madrim.html">
+            2. Batik Madrim
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/suliwa.html">
+            3. Suliwa
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="right-column" id="content-area">
+      <!-- <h2 class="content-title">Angling Dharma 2000</h2> -->
+      <p class="content-description" style="text-align: center; margin: auto;">Berdasarkan seri film kolosal tahun 2000
+      </p>
+      <img class="content-image" src="gambar/ad-kebon-cau.png" alt="Angling Dharma 2000" />
+    </section>
+  </main>
+
+  <script>
+    const header = document.querySelector(".header");
+    const contentArea = document.getElementById("content-area");
+    const defaultContent = contentArea.innerHTML;
+    const buttons = document.querySelectorAll(".character-btn");
+
+    header.addEventListener("click", () => {
+      buttons.forEach((btn) => btn.classList.remove("active"));
+      contentArea.innerHTML = defaultContent;
+    });
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const file = button.getAttribute("data-file");
+        if (!file) return;
+
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        try {
+          const response = await fetch(file);
+          if (!response.ok) throw new Error("Gagal memuat file karakter");
+          contentArea.innerHTML = await response.text();
+        } catch (error) {
+          contentArea.innerHTML = `<p class="content-description">Konten gagal dimuat (${error.message}).</p>`;
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
