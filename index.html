@@ -5,165 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Angling Dharma</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f6f3ee;
-      color: #2b2118;
-      line-height: 1.6;
-    }
-
-    /* Baris pertama: header penuh, lock/pinned, tidak ikut scroll */
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 76px;
-      background-color: #3d2414;
-      color: #f7e6c4;
-      display: flex;
-      align-items: center;
-      padding: 0 28px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      z-index: 1000;
-      cursor: pointer;
-    }
-
-    .header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    h1 {
-      text-align: center;
-      margin: auto;
-    }
-
-    /* Baris kedua: kolom kiri dan kanan */
-    .main-container {
-      display: flex;
-      margin-top: 76px;
-      height: calc(100vh - 76px);
-      overflow: hidden;
-    }
-
-    .left-column {
-      width: 280px;
-      flex-shrink: 0;
-      height: 100%;
-      overflow-y: auto;
-      background-color: #ebe3d5;
-      border-right: 1px solid #d5c7b2;
-      padding: 24px 16px;
-    }
-
-    .left-column h2 {
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #6b4c35;
-      margin-bottom: 14px;
-      padding-left: 8px;
-    }
-
-    .character-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .character-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 1rem;
-      font-weight: 500;
-      color: #2b2118;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .character-btn:hover {
-      background-color: #dfd3bf;
-    }
-
-    .character-btn.active {
-      background-color: #3d2414;
-      color: #f7e6c4;
-      border-color: #3d2414;
-    }
-
-    .right-column {
-      flex: 1;
-      height: 100%;
-      overflow-y: auto;
-      padding: 36px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .content-title {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: #3d2414;
-      text-align: center;
-      margin: auto;
-    }
-
-    .content-image {
-      max-width: 100%;
-      max-height: 480px;
-      width: auto;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-      object-fit: contain;
-      margin: auto;
-    }
-
-    .content-description {
-      font-size: 1.1rem;
-      /* max-width: 680px; */
-      color: #3a2d22;
-      text-align: justify;
-    }
-
-    @media (max-width: 720px) {
-      .main-container {
-        flex-direction: column;
-        height: auto;
-        overflow: visible;
-      }
-
-      .left-column {
-        width: 100%;
-        height: auto;
-        overflow-y: visible;
-        border-right: none;
-        border-bottom: 1px solid #d5c7b2;
-      }
-
-      .right-column {
-        height: auto;
-        overflow-y: visible;
-        padding: 24px 20px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -188,6 +30,116 @@
         <li>
           <button type="button" class="character-btn" data-file="karakter/suliwa.html">
             3. Suliwa
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/galuh-parwati.html">
+            4. Galuh Parwati
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/dewi-setyawati.html">
+            5. Dewi Setyawati
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/dewi-sekarwangi.html">
+            6. Dewi Sekarwangi
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/citragenjik.html">
+            7. Citragenjik
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/ki-brangas.html">
+            8. Ki Brangas
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/dewi-kenanga.html">
+            9. Dewi Kenanga
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/dewi-kantil.html">
+            10. Dewi Kantil
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/dewi-cempaka.html">
+            11. Dewi Cempaka
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/sudamani.html">
+            12. Sudamani
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/nila-saroya.html">
+            13. Nila Saroya
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/paron-waja.html">
+            14. Paron Waja
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/adi-kalawadana.html">
+            15. Adi Kalawadana
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/ganggadara.html">
+            16. Ganggadara
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/gendrayana.html">
+            17. Gendrayana
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/kang-sadewa.html">
+            18. Kang Sadewa
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/mahasura.html">
+            19. Mahasura
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/sintawati.html">
+            19. Sintawati
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/darpasura.html">
+            20. Darpasura
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/lokahita.html">
+            21. Lokahita
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/syudawirat.html">
+            22. Syudawirat
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/suryapati.html">
+            23. Suryapati
+          </button>
+        </li>
+        <li>
+          <button type="button" class="character-btn" data-file="karakter/nyai-durgandini.html">
+            24. Nyai Durgandini
           </button>
         </li>
       </ul>
